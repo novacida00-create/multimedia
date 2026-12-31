@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="625" viewBox="0 0 1000 625">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="45%" stop-color="#db2777"/>
+      <stop offset="80%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" fill="url(#sky)"/>
+  <circle cx="730" cy="390" r="72" fill="#fef3c7" opacity="0.95"/>
+  <path d="M0 430 L160 330 L310 420 L470 300 L640 430 L820 340 L1000 440 L1000 625 L0 625 Z" fill="#4c1d95" opacity="0.75"/>
+  <path d="M0 480 L190 410 L360 490 L560 390 L760 485 L1000 420 L1000 625 L0 625 Z" fill="#312e81" opacity="0.9"/>
+  <rect y="520" width="1000" height="105" fill="#0f172a" opacity="0.8"/>
+  <ellipse cx="730" cy="540" rx="90" ry="12" fill="#fbbf24" opacity="0.45"/>
+  <text x="36" y="58" fill="#ffffff" fill-opacity="0.85" font-family="Segoe UI, Arial, sans-serif" font-size="22">Ilustrasi Lanskap Senja — Sample Gambar</text>
+</svg>
