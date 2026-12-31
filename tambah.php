@@ -133,8 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </form>
     </div>
   </main>
-  <footer class="bg-white border-t border-slate-200 mt-12"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500"><p>Multimedia &middot; Tugas Akhir Sistem Multimedia</p><p>Novacida Haqs &middot; 51423115 &middot; 4IA02</p></div></footer>
-  <script>
+<script>
     const hints={image:'Format yang didukung: JPG, PNG, GIF, WEBP, SVG',audio:'Format yang didukung: MP3, WAV, OGG, M4A, WEBM',video:'Format yang didukung: MP4, WEBM, OGG, MOV',animation:'Format yang didukung: GIF, WEBP, SVG animasi, MP4, WEBM'};
     const accepts={image:'.jpg,.jpeg,.png,.gif,.webp,.svg',audio:'.mp3,.wav,.ogg,.m4a,.webm',video:'.mp4,.webm,.ogg,.mov',animation:'.gif,.webp,.svg,.mp4,.webm'};
     const typeSel=document.getElementById('tipe'); const hint=document.getElementById('typeHint'); const fileInput=document.getElementById('file'); const fileLabel=document.getElementById('fileLabel');

@@ -86,6 +86,5 @@ $success = isset($_GET['success']) ? $_GET['success'] : '';
       <?php endif; ?>
     </div>
   </main>
-  <footer class="bg-white border-t border-slate-200 mt-12"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500"><p>Multimedia &middot; Tugas Akhir Sistem Multimedia</p><p>Novacida Haqs &middot; 51423115 &middot; 4IA02</p></div></footer>
 </body>
 </html>
