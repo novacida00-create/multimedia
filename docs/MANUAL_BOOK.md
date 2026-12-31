@@ -23,7 +23,7 @@ Perkembangan teknologi informasi dan komunikasi mendorong kebutuhan akan pengelo
 
 Tugas akhir ini meminta pembuatan sebuah website yang dapat menyimpan berbagai jenis karya multimedia (animasi, video, audio, dan gambar) dengan operasi **CRUD (Create, Read, Update, Delete)**, dilengkapi manual book, serta dikumpulkan melalui tautan folder Google Drive (di iflab saat hari ujian dan di drive perwakilan kelompok).
 
-Untuk memenuhi kebutuhan tersebut, dibangunlah aplikasi **Multimedia**, sebuah sistem web manajemen karya multimedia berbasis **Node.js + Express**, **EJS**, **SQLite**, dan **Tailwind CSS**. Aplikasi ini dipilih karena ringan, mudah dijalankan tanpa instalasi database server terpisah, terstruktur dengan baik, serta mudah dipublikasikan ke **GitHub**.
+Untuk memenuhi kebutuhan tersebut, dibangunlah aplikasi **Multimedia**, sebuah sistem web manajemen karya multimedia berbasis **PHP + MySQL** yang dijalankan menggunakan **XAMPP**. Aplikasi ini menyimpan data media ke database MySQL (`db_multimedia`) dan menyimpan file fisik ke folder `uploads/`, sehingga memenuhi kebutuhan CRUD sekaligus pengelolaan file multimedia.
 
 ### 1.2 Tujuan
 
@@ -31,13 +31,13 @@ Untuk memenuhi kebutuhan tersebut, dibangunlah aplikasi **Multimedia**, sebuah s
 2. Mendukung penyimpanan file fisik untuk empat kategori: **Gambar**, **Audio**, **Video**, dan **Animasi**.
 3. Menyediakan antarmuka yang bersih, responsif, dan mudah digunakan.
 4. Menyusun manual book sebagai panduan instalasi, penggunaan, dan pengumpulan tugas.
-5. Menyediakan struktur proyek yang siap diunggah ke GitHub dan Google Drive.
+5. Menyediakan struktur proyek yang siap dijalankan di XAMPP dan diunggah ke GitHub.
 
 ### 1.3 Ruang Lingkup
 
-- Aplikasi berjalan pada server lokal (`http://localhost:3000`) maupun server Node.js apa pun.
-- Database menggunakan file SQLite lokal (`data/media.db`) sehingga tidak memerlukan MySQL/XAMPP/Laragon.
-- File media disimpan pada direktori `public/uploads/`; contoh bawaan tersimpan di `public/samples/`.
+- Aplikasi berjalan pada server lokal XAMPP (`http://localhost/multimedia/`).
+- Database menggunakan **MySQL/MariaDB** bawaan XAMPP dengan nama `db_multimedia`.
+- File media disimpan pada direktori `uploads/`; contoh bawaan tersimpan di `public/samples/`.
 - Fitur utama: CRUD, filter kategori, pencarian, preview media, unduh file, dan penghapusan file fisik saat data dihapus atau file diganti.
 
 ---
@@ -55,38 +55,38 @@ Kategori yang didukung aplikasi Multimedia:
 | Gambar (`image`) | JPG, JPEG, PNG, GIF, WEBP, SVG | `<img>` |
 | Audio (`audio`) | MP3, WAV, OGG, M4A, WEBM | `<audio controls>` |
 | Video (`video`) | MP4, WEBM, OGG, MOV | `<video controls>` |
-| Animasi (`animation`) | GIF, WEBP, SVG animasi, MP4, WEBM | `<img>` atau `<video>` |
+| Animasi (`animation`) | GIF, WEBP, SVG animasi, MP4, WEBM | `<img>` / `<video>` |
 
 ### 2.2 Website dan CRUD
 
 Website dinamis adalah aplikasi web yang kontennya dihasilkan dari database. Operasi dasar pengelolaan data disebut **CRUD**:
 
-| Operasi | HTTP Route | Keterangan |
+| Operasi | File / Aksi | Keterangan |
 | --- | --- | --- |
-| **Create** | `GET /media/new`, `POST /media` | Form unggah + simpan data dan file |
-| **Read** | `GET /`, `GET /media/:id` | Daftar galeri, filter, pencarian, dan detail |
-| **Update** | `GET /media/:id/edit`, `POST /media/:id` | Ubah metadata dan/atau ganti file |
-| **Delete** | `POST /media/:id/delete` | Hapus record dan file fisik terkait |
+| **Create** | `tambah.php` (GET/POST) | Form unggah + simpan data ke MySQL dan file ke `uploads/` |
+| **Read** | `index.php`, `detail.php` | Daftar galeri, filter, pencarian, dan detail |
+| **Update** | `edit.php` (GET/POST) | Ubah metadata dan/atau ganti file |
+| **Delete** | `hapus.php?id=...` | Hapus record database dan file fisik terkait |
 
-### 2.3 Node.js dan Express
+### 2.3 PHP
 
-**Node.js** adalah runtime JavaScript di sisi server. **Express** adalah framework web minimalis untuk Node.js yang menyediakan sistem routing, middleware, dan penanganan request/response. Express dipilih karena konfigurasi singkat dan mudah dipahami.
+**PHP (Hypertext Preprocessor)** adalah bahasa pemrograman server-side yang mengeksekusi kode di server dan mengirimkan hasilnya ke browser. PHP cocok untuk aplikasi web dinamis dan terintegrasi baik dengan MySQL.
 
-### 2.4 EJS dan Tailwind CSS
+### 2.4 MySQL/MariaDB (XAMPP)
 
-**EJS (Embedded JavaScript)** digunakan sebagai template engine untuk merender halaman HTML dinamis dari data database. **Tailwind CSS** digunakan melalui CDN untuk menghasilkan tampilan modern dan responsif tanpa perlu build tool.
+**MySQL/MariaDB** adalah sistem manajemen database relasional (RDBMS) yang menyimpan data dalam tabel. Pada XAMPP, MySQL/MariaDB dapat dikelola melalui **phpMyAdmin**. Aplikasi ini menggunakan database `db_multimedia` dengan tabel `media`.
 
-### 2.5 SQLite dan `node:sqlite`
+### 2.5 XAMPP
 
-**SQLite** adalah database relasional berbasis file. Mulai Node.js 22+, modul bawaan `node:sqlite` menyediakan `DatabaseSync` sehingga aplikasi dapat memakai SQL tanpa memasang paket native tambahan. Tabel `media` dibuat otomatis saat aplikasi pertama kali dijalankan.
+**XAMPP** adalah paket lingkungan pengembangan lokal yang berisi Apache, MySQL/MariaDB, PHP, dan phpMyAdmin. Dengan XAMPP, aplikasi PHP + MySQL dapat dijalankan secara lokal tanpa hosting internet.
 
-### 2.6 Multer
+### 2.6 Tailwind CSS
 
-**Multer** adalah middleware Express untuk menangani `multipart/form-data` (unggah file). Multer mengatur nama file acak agar tidak terjadi bentrok, membatasi ukuran maksimal 50 MB, serta memfilter tipe file sesuai kategori yang dipilih.
+**Tailwind CSS** digunakan melalui CDN untuk menghasilkan tampilan modern dan responsif tanpa proses build.
 
 ### 2.7 GitHub
 
-GitHub digunakan sebagai sistem kontrol versi dan tempat menyimpan source code proyek. Proyek ini sudah dilengkapi `.gitignore` agar `node_modules/`, file database, dan file unggahan pengguna tidak ikut terunggah, sehingga repository tetap bersih.
+GitHub digunakan sebagai sistem kontrol versi dan tempat menyimpan source code proyek. Proyek ini dilengkapi `.gitignore` agar file unggahan pengguna tidak ikut terunggah ke repository.
 
 ---
 
@@ -96,64 +96,62 @@ GitHub digunakan sebagai sistem kontrol versi dan tempat menyimpan source code p
 
 ```text
 multimedia/
-├── package.json              # Dependensi & script npm
-├── server.js                 # Routing, middleware, logika CRUD
-├── db.js                     # Koneksi SQLite, skema tabel, query, seed data
-├── .gitignore                # Daftar file yang diabaikan Git
-├── README.md                 # Ringkasan proyek
-├── data/
-│   └── media.db              # Database SQLite (dibuat otomatis)
+├── index.php                 # Galeri (Read) + filter + pencarian
+├── tambah.php                # Tambah media (Create)
+├── edit.php                  # Edit media (Update)
+├── detail.php                # Detail media (Read)
+├── hapus.php                 # Hapus media (Delete)
+├── koneksi.php               # Koneksi PDO ke MySQL
+├── database.sql              # SQL: buat DB + tabel + data contoh
+├── .gitignore
+├── README.md
+├── assets/
+│   └── style.css
 ├── public/
-│   ├── css/style.css
-│   ├── samples/              # 5 karya contoh (gambar, audio, video, animasi)
-│   └── uploads/              # File hasil unggahan pengguna
-├── views/
-│   ├── partials/header.ejs, footer.ejs
-│   ├── index.ejs             # Galeri + statistik + filter + pencarian
-│   ├── form.ejs              # Form tambah / edit media
-│   ├── detail.ejs            # Halaman detail & pemutar media
-│   └── 404.ejs
-├── docs/
-│   ├── MANUAL_BOOK.md        # Manual book versi Markdown
-│   ├── ManualBook_*.pdf      # Manual book versi PDF
-│   └── screenshots/          # Screenshot antarmuka
-└── tools/generate_samples.py # Generator file contoh
+│   └── samples/              # 5 karya contoh (gambar, audio, video, animasi)
+├── uploads/                  # File hasil unggahan pengguna (.gitkeep)
+└── docs/
+    ├── MANUAL_BOOK.md
+    ├── Multimedia_ManualBook_NovacidaHaqs_51423115.pdf
+    └── screenshots/
 ```
 
 ### 3.2 Perancangan Database
 
-Tabel tunggal `media` dengan struktur berikut:
+Database: `db_multimedia`  
+Tabel: `media`
 
 | Kolom | Tipe | Keterangan |
 | --- | --- | --- |
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | Identitas unik |
-| `title` | TEXT NOT NULL | Judul karya |
-| `description` | TEXT | Deskripsi singkat |
-| `type` | TEXT NOT NULL | `image` / `audio` / `video` / `animation` |
-| `filename` | TEXT NOT NULL | Nama file di server |
-| `original_name` | TEXT | Nama file asal saat diunggah |
-| `mimetype` | TEXT | Jenis MIME file |
-| `size` | INTEGER | Ukuran dalam byte |
-| `created_at` | TEXT | Waktu dibuat (lokal) |
-| `updated_at` | TEXT | Waktu terakhir diubah |
+| `id` | INT(11) AUTO_INCREMENT PRIMARY KEY | Identitas unik |
+| `judul` | VARCHAR(255) NOT NULL | Judul karya |
+| `deskripsi` | TEXT | Deskripsi singkat |
+| `tipe` | ENUM('image','audio','video','animation') | Kategori multimedia |
+| `nama_file` | VARCHAR(255) NOT NULL | Nama file di server |
+| `nama_asli` | VARCHAR(255) | Nama file asal saat diunggah |
+| `mime_type` | VARCHAR(100) | Jenis MIME file |
+| `ukuran` | INT(11) | Ukuran dalam byte |
+| `created_at` | DATETIME | Waktu dibuat |
+| `updated_at` | DATETIME | Waktu terakhir diubah |
 
-Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika tabel masih kosong, aplikasi mengisi **5 karya contoh** (2 gambar, 1 animasi, 1 audio, 1 video) agar galeri langsung dapat diuji.
+Tabel dibuat melalui `database.sql`. Script juga mengisi **5 data contoh** agar galeri langsung dapat diuji.
 
-### 3.3 Implementasi Logika CRUD (`server.js`)
+### 3.3 Implementasi CRUD (PHP + MySQL)
 
-- **Read (`GET /`)**: `Media.all()` membaca data dengan filter opsional `type` dan pencarian `q` (LIKE pada judul/deskripsi), lalu mengirim `items` dan `stats` ke view `index.ejs`.
-- **Create (`POST /media`)**: `upload.single('file')` menyimpan file ke `public/uploads/`, memvalidasi judul, kategori, dan keberadaan file, lalu memanggil `Media.create()`.
-- **Read Detail (`GET /media/:id`)**: `Media.find(id)` menampilkan pemutar yang sesuai dengan kategori, metadata file, serta tombol edit/hapus/unduh.
-- **Update (`POST /media/:id`)**: Jika pengguna mengunggah file baru, file lama dihapus dari server (`deleteUploadedFile`) sebelum nama file baru disimpan ke database. File contoh (`samples/`) tidak pernah dihapus.
-- **Delete (`POST /media/:id/delete`)**: `Media.remove(id)` menghapus baris database, kemudian file fisik yang terkait dihapus dari `public/uploads/`.
+- **Create (`tambah.php`)**: Form mengirim data dengan `multipart/form-data`. PHP memvalidasi judul, kategori, ekstensi, dan ukuran (maks. 50 MB), menyimpan file ke `uploads/` dengan nama acak, lalu menjalankan `INSERT` ke tabel `media`.
+- **Read (`index.php`)**: Menjalankan `SELECT` dengan filter opsional `tipe` dan pencarian `q` (`LIKE` pada judul/deskripsi). Statistik dihitung dengan `COUNT(*) GROUP BY tipe`.
+- **Read Detail (`detail.php`)**: Menjalankan `SELECT ... WHERE id = ?` dan menampilkan preview sesuai kategori (img/audio/video), metadata, serta tombol Edit/Hapus/Unduh.
+- **Update (`edit.php`)**: Mengambil data lama, memproses perubahan. Jika ada file baru, file lama di folder `uploads/` dihapus (`unlink`) lalu file baru disimpan; setelah itu `UPDATE` dijalankan.
+- **Delete (`hapus.php`)**: Mengambil data berdasarkan `id`, menghapus file fisik di `uploads/` (kecuali file `samples/`), lalu menjalankan `DELETE` dari database.
 
 ### 3.4 Validasi dan Keamanan
 
-- Judul wajib diisi; kategori harus salah satu dari empat nilai yang diizinkan.
-- Filter MIME dan ekstensi file disesuaikan dengan kategori (misalnya audio tidak dapat diunggah sebagai gambar).
-- Batas ukuran file: **50 MB** per unggahan.
-- Nama file diacak (`timestamp + random + ekstensi`) untuk mencegah penimpaan dan path traversal.
-- Hapus data dilengkapi konfirmasi JavaScript (`confirm()`).
+- Judul wajib diisi; kategori dibatasi pada 4 nilai enum.
+- Validasi ekstensi file disesuaikan kategori.
+- Batas ukuran file: **50 MB**.
+- Nama file diacak (`tanggal + random + ekstensi`) untuk mencegah bentrok/penimpaan.
+- Output HTML di-escape dengan fungsi `e()` (`htmlspecialchars`) untuk mencegah XSS.
+- Query database menggunakan **PDO prepared statement**.
 
 ### 3.5 Tampilan Antarmuka
 
@@ -168,88 +166,81 @@ Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika t
 
 ---
 
-## BAB 4 — PANDUAN INSTALASI DAN PENGGUNAAN
+## BAB 4 — PANDUAN INSTALASI DAN PENGGUNAAN (XAMPP)
 
 ### 4.1 Persyaratan Sistem
 
-- **Node.js versi 22 atau lebih baru** (diperlukan modul `node:sqlite`) — disarankan Node.js 24 LTS.
-- **npm** (terbundel bersama Node.js).
+- **XAMPP** (Apache + MySQL/MariaDB + PHP). Direkomendasikan XAMPP dengan PHP 8.x.
 - Browser modern (Chrome, Edge, Firefox).
-- Tidak memerlukan XAMPP, Laragon, atau MySQL.
 
 ### 4.2 Instalasi
 
-1. Ekstrak / buka folder proyek `multimedia`.
-2. Buka terminal di folder tersebut dan jalankan:
-
-   ```bash
-   npm install
-   ```
-
-3. (Opsional) Jika ingin membuat ulang file contoh:
-
-   ```bash
-   python tools/generate_samples.py
-   ```
-
-4. Jalankan aplikasi:
-
-   ```bash
-   npm start
-   ```
-
-   Untuk mode pengembangan dengan auto-reload: `npm run dev`.
-
-5. Buka browser dan kunjungi:
+1. Nyalakan **Apache** dan **MySQL** dari XAMPP Control Panel.
+2. Salin folder proyek `multimedia` ke:
 
    ```text
-   http://localhost:3000
+   C:\xampp\htdocs\multimedia
    ```
 
-> Catatan: Database `data/media.db` dan 5 karya contoh akan dibuat otomatis pada peluncuran pertama.
+3. Buka phpMyAdmin di browser:
+
+   ```text
+   http://localhost/phpmyadmin
+   ```
+
+4. Import database:
+   - Klik tab **Import** (atau buat database lalu import).
+   - Pilih file `database.sql` dari folder proyek.
+   - Klik **Go/Kirim**. Database `db_multimedia` dan tabel `media` akan dibuat otomatis beserta 5 data contoh.
+
+5. Buka aplikasi:
+
+   ```text
+   http://localhost/multimedia/
+   ```
+
+> Catatan: Konfigurasi koneksi ada di `koneksi.php` (default XAMPP: host `localhost`, user `root`, password kosong, database `db_multimedia`).
 
 ### 4.3 Menambah Karya (Create)
 
-1. Klik tombol **Tambah Media** di pojok kanan atas atau **+ Unggah Karya Baru** pada banner.
+1. Klik tombol **+ Tambah Media**.
 2. Isi **Judul Karya** (wajib).
-3. Pilih **Kategori Multimedia**: Gambar / Audio / Video / Animasi. Petunjuk format akan menyesuaikan otomatis.
+3. Pilih **Kategori Multimedia**: Gambar / Audio / Video / Animasi.
 4. Isi **Deskripsi** (opsional).
-5. Klik area unggah dan pilih file sesuai kategori (maks. 50 MB).
-6. Klik **Simpan Media**. Aplikasi akan mengarahkan ke halaman detail dengan pesan sukses.
+5. Pilih file sesuai kategori (maks. 50 MB).
+6. Klik **Simpan Media**. Data tersimpan ke MySQL dan file tersimpan ke folder `uploads/`.
 
 ### 4.4 Melihat dan Mencari Karya (Read)
 
-- Halaman utama menampilkan seluruh karya dalam bentuk kartu galeri beserta preview.
-- Klik tab **Semua / Gambar / Audio / Video / Animasi** atau kartu statistik untuk memfilter kategori.
-- Gunakan kolom **Cari** untuk mencari berdasarkan judul atau deskripsi, lalu tekan **Cari**.
-- Klik **Detail** pada kartu untuk membuka pemutar penuh, metadata, dan tautan unduh.
+- Halaman utama menampilkan seluruh karya dalam kartu galeri.
+- Klik tab kategori atau kartu statistik untuk memfilter.
+- Gunakan kolom **Cari** untuk mencari judul/deskripsi.
+- Klik **Detail** untuk melihat preview penuh, metadata, dan tombol unduh.
 
 ### 4.5 Mengubah Karya (Update)
 
-1. Pada kartu atau halaman detail, klik **Edit**.
-2. Ubah judul, kategori, atau deskripsi sesuai kebutuhan.
-3. Jika ingin mengganti file, pilih file baru pada area unggah. Jika dikosongkan, file lama tetap digunakan.
-4. Klik **Simpan Perubahan**. File lama akan dihapus otomatis dari server apabila diganti.
+1. Klik **Edit** pada kartu atau halaman detail.
+2. Ubah judul/kategori/deskripsi.
+3. (Opsional) Pilih file baru untuk mengganti file lama.
+4. Klik **Simpan Perubahan**. File lama di `uploads/` akan dihapus otomatis jika diganti.
 
 ### 4.6 Menghapus Karya (Delete)
 
-1. Klik **Hapus** pada kartu galeri atau halaman detail.
-2. Konfirmasi dialog yang muncul.
-3. Data di database **dan** file fisiknya di `public/uploads/` akan dihapus permanen.
+1. Klik **Hapus**.
+2. Konfirmasi dialog.
+3. Record di MySQL dan file fisik di `uploads/` akan dihapus permanen.
 
-### 4.7 Daftar Route Lengkap
+### 4.7 Daftar Halaman
 
-| Method | Route | Fungsi |
-| --- | --- | --- |
-| GET | `/` | Galeri + filter (`?type=`) + pencarian (`?q=`) |
-| GET | `/media/new` | Form tambah media |
-| POST | `/media` | Simpan media baru |
-| GET | `/media/:id` | Detail media |
-| GET | `/media/:id/edit` | Form edit media |
-| POST | `/media/:id` | Simpan perubahan media |
-| POST | `/media/:id/delete` | Hapus media |
-| GET | `/public/uploads/:file` | Akses file unggahan |
-| GET | `/public/samples/:file` | Akses file contoh |
+| File | Fungsi |
+| --- | --- |
+| `index.php` | Galeri, filter `?tipe=`, pencarian `?q=`, statistik |
+| `tambah.php` | Form + proses tambah media |
+| `detail.php?id=` | Detail/preview media |
+| `edit.php?id=` | Form + proses edit media |
+| `hapus.php?id=` | Hapus media + file |
+| `koneksi.php` | Koneksi database MySQL (PDO) |
+| `database.sql` | Script SQL database & tabel |
 
 ---
 
@@ -257,7 +248,7 @@ Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika t
 
 ### 5.1 Mengunggah Proyek ke GitHub
 
-1. Buat repository baru di GitHub, misalnya `multimedia`, lalu salin URL repository.
+1. Buat repository baru di GitHub (mis. `multimedia`).
 2. Di folder proyek, jalankan:
 
    ```bash
@@ -269,18 +260,17 @@ Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika t
    git push -u origin main
    ```
 
-3. Pastikan `node_modules/`, `data/media.db`, dan isi `public/uploads/` **tidak** ikut terunggah (sudah diatur di `.gitignore`).
-4. Sertakan `README.md`, `package.json`, manual book, dan folder screenshots di dalam repository.
+3. Pastikan file unggahan pengguna di `uploads/` tidak ikut terunggah (sudah diatur `.gitignore`).
 
 ### 5.2 Menyiapkan Folder Google Drive
 
 Isi folder Drive individu dengan:
 
-1. **Folder proyek web** `multimedia/` (zip atau folder berisi seluruh source code tanpa `node_modules`).
-2. **Manual book** (`Multimedia_ManualBook_NovacidaHaqs_51423115.pdf` dan/atau `MANUAL_BOOK.md`).
-3. (Opsional) Screenshot antarmuka aplikasi.
+1. **Project web** `multimedia/` (source code; boleh zip).
+2. **Manual book** (`Multimedia_ManualBook_NovacidaHaqs_51423115.pdf`).
+3. (Opsional) Screenshot aplikasi.
 
-Bagikan tautan folder Drive dengan akses **"Anyone with the link"** agar dapat diakses dosen dan perwakilan kelompok.
+Bagikan tautan folder Drive dengan akses **"Anyone with the link"**.
 
 ### 5.3 Tata Cara Pengumpulan (Dua Kali)
 
@@ -295,11 +285,13 @@ Sesuai instruksi tugas akhir, tautan folder Drive dikumpulkan **dua kali**:
 
 | File | Keterangan |
 | --- | --- |
+| `database.sql` | Script database MySQL (db_multimedia + tabel media + seed) |
 | `public/samples/poster-sample.svg` | Contoh gambar poster digital |
 | `public/samples/landscape-sample.svg` | Contoh gambar lanskap |
 | `public/samples/bouncing-ball.svg` | Contoh animasi SVG |
 | `public/samples/sample-audio.wav` | Contoh audio nada demo |
 | `public/samples/sample-video.mp4` | Contoh video demo |
+| `docs/Multimedia_ManualBook_NovacidaHaqs_51423115.pdf` | Manual book PDF |
 | `docs/screenshots/01-galeri.png` | Screenshot halaman galeri |
-| `docs/screenshots/02-form-tambah.png` | Screenshot form tambah media |
-| `docs/screenshots/03-detail.png` | Screenshot halaman detail |
+| `docs/screenshots/02-form-tambah.png` | Screenshot form tambah |
+| `docs/screenshots/03-detail.png` | Screenshot detail media |

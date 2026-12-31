@@ -1,8 +1,8 @@
 # Multimedia
 
-Aplikasi web **CRUD Multimedia** untuk tugas akhir Praktikum Sistem Multimedia (Universitas Gunadarma).
+Aplikasi web **CRUD Multimedia** untuk Tugas Akhir Praktikum Sistem Multimedia (Universitas Gunadarma).
 
-Menyimpan dan mengelola karya **gambar, audio, video, dan animasi** dalam satu galeri web. Dibangun dengan **Node.js + Express + EJS + SQLite + Tailwind CSS**, mudah dijalankan tanpa XAMPP/Laragon/MySQL, dan siap diunggah ke GitHub.
+Menyimpan dan mengelola karya **gambar, audio, video, dan animasi** dalam satu galeri web. Dibangun dengan **PHP + MySQL** sehingga bisa dijalankan langsung di **XAMPP**.
 
 **Pembuat:** Novacida Haqs · 51423115 · 4IA02
 
@@ -12,63 +12,55 @@ Menyimpan dan mengelola karya **gambar, audio, video, dan animasi** dalam satu g
 - **Read** — Galeri kartu dengan preview, halaman detail, pemutar audio/video, filter kategori, pencarian, dan statistik.
 - **Update** — Ubah judul, kategori, deskripsi, dan/atau ganti file; file lama dihapus otomatis.
 - **Delete** — Hapus record database sekaligus file fisiknya dengan konfirmasi.
-- **Seed data** — 5 karya contoh otomatis saat pertama kali dijalankan.
-- **Manual Book** — Tersedia dalam format [PDF](docs/Multimedia_ManualBook_NovacidaHaqs_51423115.pdf) dan [Markdown](docs/MANUAL_BOOK.md).
+- **Seed data** — 5 karya contoh otomatis (di-import lewat `database.sql`).
+- **Manual Book** — [PDF](docs/Multimedia_ManualBook_NovacidaHaqs_51423115.pdf) dan [Markdown](docs/MANUAL_BOOK.md).
 
-## Menjalankan
+## Cara Menjalankan (XAMPP)
 
-Butuh **Node.js 22+** (modul bawaan `node:sqlite`).
+1. Nyalakan **Apache** dan **MySQL** di XAMPP Control Panel.
+2. Copy folder `multimedia` ke `C:\xampp\htdocs\` (hasil akhir: `C:\xampp\htdocs\multimedia`).
+3. Buka phpMyAdmin: `http://localhost/phpmyadmin`.
+4. Import file `database.sql` (akan membuat database `db_multimedia` + tabel `media` + 5 data contoh).
+5. Buka aplikasi di browser:
 
-```bash
-npm install
-npm start
+```text
+http://localhost/multimedia/
 ```
 
-Buka `http://localhost:3000`. Mode auto-reload: `npm run dev`.
+Konfigurasi database default ada di `koneksi.php`:
 
-Untuk membuat ulang file contoh:
-
-```bash
-python tools/generate_samples.py
+```php
+$host = 'localhost';
+$user = 'root';
+$pass = '';
+$db   = 'db_multimedia';
 ```
 
 ## Struktur
 
 ```text
-server.js            Routing & logika CRUD + upload (Multer)
-db.js                SQLite (node:sqlite), skema tabel, query, seed
-views/               Template EJS (index, form, detail, 404)
-public/css/          Gaya tambahan
-public/samples/      Karya contoh
-public/uploads/      File hasil unggahan (diabaikan Git)
-data/media.db        Database SQLite (dibuat otomatis, diabaikan Git)
-docs/                Manual book & screenshot
-tools/               Generator sampel & builder PDF manual book
+index.php        Halaman galeri (Read) + filter + pencarian + statistik
+tambah.php       Form & proses tambah media (Create)
+detail.php       Detail/preview media (Read)
+edit.php         Form & proses edit media (Update)
+hapus.php        Proses hapus media + file (Delete)
+koneksi.php      Koneksi PDO MySQL
+database.sql     Script pembuatan database & tabel + data contoh
+uploads/         File hasil unggahan pengguna
+public/samples/  File contoh bawaan
+assets/style.css Gaya tambahan
+docs/            Manual book & screenshot
 ```
 
-## Route Utama
-
-| Method | Route | Fungsi |
-| --- | --- | --- |
-| GET | `/` | Galeri, filter `?type=`, cari `?q=` |
-| GET | `/media/new` | Form tambah |
-| POST | `/media` | Simpan media |
-| GET | `/media/:id` | Detail |
-| GET | `/media/:id/edit` | Form edit |
-| POST | `/media/:id` | Simpan perubahan |
-| POST | `/media/:id/delete` | Hapus media |
-
-## Unggah ke GitHub
+## Catatan Upload ke GitHub
 
 ```bash
 git init
 git add .
-git commit -m "Initial commit: Multimedia"
+git commit -m "Initial commit: Multimedia CRUD"
 git branch -M main
 git remote add origin https://github.com/<username>/multimedia.git
 git push -u origin main
 ```
 
-`.gitignore` memastikan `node_modules/`, `data/*.db`, dan `public/uploads/*` tidak ikut terunggah.
-
-Lihat **Manual Book** untuk panduan lengkap instalasi, penggunaan, dan tata cara pengumpulan link Google Drive (iflab & drive perwakilan kelompok).
+Lihat **Manual Book** untuk panduan lengkap.
