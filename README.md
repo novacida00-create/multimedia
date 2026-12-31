@@ -1,4 +1,4 @@
-# Nova Media Library
+# Multimedia
 
 Aplikasi web **CRUD Multimedia** untuk tugas akhir Praktikum Sistem Multimedia (Universitas Gunadarma).
 
@@ -13,7 +13,7 @@ Menyimpan dan mengelola karya **gambar, audio, video, dan animasi** dalam satu g
 - **Update** — Ubah judul, kategori, deskripsi, dan/atau ganti file; file lama dihapus otomatis.
 - **Delete** — Hapus record database sekaligus file fisiknya dengan konfirmasi.
 - **Seed data** — 5 karya contoh otomatis saat pertama kali dijalankan.
-- **Manual Book** — Tersedia dalam format [PDF](docs/ManualBook_NovaMediaLibrary_NovacidaHaqs_51423115.pdf) dan [Markdown](docs/MANUAL_BOOK.md).
+- **Manual Book** — Tersedia dalam format [PDF](docs/Multimedia_ManualBook_NovacidaHaqs_51423115.pdf) dan [Markdown](docs/MANUAL_BOOK.md).
 
 ## Menjalankan
 
@@ -63,9 +63,9 @@ tools/               Generator sampel & builder PDF manual book
 ```bash
 git init
 git add .
-git commit -m "Initial commit: Nova Media Library"
+git commit -m "Initial commit: Multimedia"
 git branch -M main
-git remote add origin https://github.com/<username>/nova-media-library.git
+git remote add origin https://github.com/<username>/multimedia.git
 git push -u origin main
 ```
 

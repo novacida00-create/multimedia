@@ -1,5 +1,5 @@
 # MANUAL BOOK
-## NOVA MEDIA LIBRARY — SISTEM MANAJEMEN KARYA MULTIMEDIA
+## MULTIMEDIA — SISTEM MANAJEMEN KARYA MULTIMEDIA
 
 **Praktikum Sistem Multimedia**  
 Universitas Gunadarma
@@ -23,7 +23,7 @@ Perkembangan teknologi informasi dan komunikasi mendorong kebutuhan akan pengelo
 
 Tugas akhir ini meminta pembuatan sebuah website yang dapat menyimpan berbagai jenis karya multimedia (animasi, video, audio, dan gambar) dengan operasi **CRUD (Create, Read, Update, Delete)**, dilengkapi manual book, serta dikumpulkan melalui tautan folder Google Drive (di iflab saat hari ujian dan di drive perwakilan kelompok).
 
-Untuk memenuhi kebutuhan tersebut, dibangunlah **Nova Media Library**, sebuah aplikasi web manajemen karya multimedia berbasis **Node.js + Express**, **EJS**, **SQLite**, dan **Tailwind CSS**. Aplikasi ini dipilih karena ringan, mudah dijalankan tanpa instalasi database server terpisah, terstruktur dengan baik, serta mudah dipublikasikan ke **GitHub**.
+Untuk memenuhi kebutuhan tersebut, dibangunlah aplikasi **Multimedia**, sebuah sistem web manajemen karya multimedia berbasis **Node.js + Express**, **EJS**, **SQLite**, dan **Tailwind CSS**. Aplikasi ini dipilih karena ringan, mudah dijalankan tanpa instalasi database server terpisah, terstruktur dengan baik, serta mudah dipublikasikan ke **GitHub**.
 
 ### 1.2 Tujuan
 
@@ -48,7 +48,7 @@ Untuk memenuhi kebutuhan tersebut, dibangunlah **Nova Media Library**, sebuah ap
 
 Sistem multimedia adalah gabungan elemen teks, gambar, audio, video, dan animasi yang diintegrasikan untuk menyampaikan informasi secara interaktif. Pada aplikasi ini, elemen-elemen tersebut dikelola sebagai satu entitas data (`media`) yang memiliki kategori, deskripsi, dan file fisik.
 
-Kategori yang didukung Nova Media Library:
+Kategori yang didukung aplikasi Multimedia:
 
 | Kategori | Format yang Didukung | Cara Tampil |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ GitHub digunakan sebagai sistem kontrol versi dan tempat menyimpan source code p
 ### 3.1 Struktur Direktori Proyek
 
 ```text
-nova-media-library/
+multimedia/
 ├── package.json              # Dependensi & script npm
 ├── server.js                 # Routing, middleware, logika CRUD
 ├── db.js                     # Koneksi SQLite, skema tabel, query, seed data
@@ -179,7 +179,7 @@ Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika t
 
 ### 4.2 Instalasi
 
-1. Ekstrak / buka folder proyek `nova-media-library`.
+1. Ekstrak / buka folder proyek `multimedia`.
 2. Buka terminal di folder tersebut dan jalankan:
 
    ```bash
@@ -257,15 +257,15 @@ Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika t
 
 ### 5.1 Mengunggah Proyek ke GitHub
 
-1. Buat repository baru di GitHub, misalnya `nova-media-library`, lalu salin URL repository.
+1. Buat repository baru di GitHub, misalnya `multimedia`, lalu salin URL repository.
 2. Di folder proyek, jalankan:
 
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: Nova Media Library CRUD Multimedia"
+   git commit -m "Initial commit: Multimedia CRUD"
    git branch -M main
-   git remote add origin https://github.com/<username>/nova-media-library.git
+   git remote add origin https://github.com/<username>/multimedia.git
    git push -u origin main
    ```
 
@@ -276,8 +276,8 @@ Tabel dibuat otomatis dengan perintah `CREATE TABLE IF NOT EXISTS media`. Jika t
 
 Isi folder Drive individu dengan:
 
-1. **Folder proyek web** `nova-media-library/` (zip atau folder berisi seluruh source code tanpa `node_modules`).
-2. **Manual book** (`ManualBook_NovaMediaLibrary_NovacidaHaqs_51423115.pdf` dan/atau `MANUAL_BOOK.md`).
+1. **Folder proyek web** `multimedia/` (zip atau folder berisi seluruh source code tanpa `node_modules`).
+2. **Manual book** (`Multimedia_ManualBook_NovacidaHaqs_51423115.pdf` dan/atau `MANUAL_BOOK.md`).
 3. (Opsional) Screenshot antarmuka aplikasi.
 
 Bagikan tautan folder Drive dengan akses **"Anyone with the link"** agar dapat diakses dosen dan perwakilan kelompok.

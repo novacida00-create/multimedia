@@ -15,11 +15,10 @@
   <circle cx="140" cy="820" r="190" fill="#ffffff" opacity="0.06"/>
   <rect x="60" y="60" width="680" height="880" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
   <text x="100" y="170" fill="#c7d2fe" font-family="Segoe UI, Arial, sans-serif" font-size="24" letter-spacing="6">PRAKTIKUM SISTEM MULTIMEDIA</text>
-  <text x="100" y="300" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="bold">Nova</text>
-  <text x="100" y="390" fill="url(#accent)" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="bold">Media Library</text>
-  <rect x="100" y="450" width="140" height="8" rx="4" fill="url(#accent)"/>
-  <text x="100" y="530" fill="#e0e7ff" font-family="Segoe UI, Arial, sans-serif" font-size="28">Gambar  •  Audio  •  Video  •  Animasi</text>
-  <text x="100" y="580" fill="#c7d2fe" font-family="Segoe UI, Arial, sans-serif" font-size="22">Kelola seluruh karya multimedia dalam satu web CRUD.</text>
+  <text x="100" y="330" fill="url(#accent)" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="bold">Multimedia</text>
+  <rect x="100" y="390" width="140" height="8" rx="4" fill="url(#accent)"/>
+  <text x="100" y="470" fill="#e0e7ff" font-family="Segoe UI, Arial, sans-serif" font-size="28">Gambar  •  Audio  •  Video  •  Animasi</text>
+  <text x="100" y="520" fill="#c7d2fe" font-family="Segoe UI, Arial, sans-serif" font-size="22">Kelola seluruh karya multimedia dalam satu web CRUD.</text>
   <rect x="100" y="760" width="320" height="90" rx="16" fill="#ffffff" fill-opacity="0.12"/>
   <text x="130" y="805" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold">Universitas Gunadarma</text>
   <text x="130" y="832" fill="#c7d2fe" font-family="Segoe UI, Arial, sans-serif" font-size="16">Novacida Haqs · 51423115 · 4IA02</text>

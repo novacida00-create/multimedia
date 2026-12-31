@@ -98,7 +98,7 @@ app.get('/', (req, res) => {
   const items = Media.all({ type: type || undefined, q: q || undefined });
   const stats = Media.stats();
   res.render('index', {
-    title: 'Nova Media Library',
+    title: 'Multimedia',
     items,
     stats,
     activeType: type,
@@ -250,5 +250,5 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Nova Media Library berjalan di http://localhost:${PORT}`);
+  console.log(`Multimedia berjalan di http://localhost:${PORT}`);
 });

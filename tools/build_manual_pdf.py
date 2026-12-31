@@ -6,7 +6,7 @@ import pymupdf
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MD = os.path.join(BASE, 'docs', 'MANUAL_BOOK.md')
-OUT = os.path.join(BASE, 'docs', 'ManualBook_NovaMediaLibrary_NovacidaHaqs_51423115.pdf')
+OUT = os.path.join(BASE, 'docs', 'Multimedia_ManualBook_NovacidaHaqs_51423115.pdf')
 
 FONT_REG = r'C:\Windows\Fonts\segoeui.ttf'
 FONT_BOLD = r'C:\Windows\Fonts\segoeuib.ttf'
@@ -41,7 +41,7 @@ def new_page(cover=False):
 
 
 def draw_header_footer():
-    page.insert_text((M, 34), 'NOVA MEDIA LIBRARY - MANUAL BOOK', fontname='bold',
+    page.insert_text((M, 34), 'MULTIMEDIA - MANUAL BOOK', fontname='bold',
                      fontsize=8, color=(0.35, 0.35, 0.45))
     page.draw_line((M, 42), (W - M, 42), color=(0.85, 0.85, 0.9), width=0.6)
     page.draw_line((M, H - 46), (W - M, H - 46), color=(0.85, 0.85, 0.9), width=0.6)
@@ -201,7 +201,7 @@ cover.insert_text((M, 140), 'UNIVERSITAS GUNADARMA', fontname='bold',
 cover.insert_text((M, 172), '2026', fontname='reg', fontsize=12, color=(0.8, 0.82, 0.95))
 cover.insert_text((M, 320), 'MANUAL BOOK', fontname='bold', fontsize=30,
                   color=(0.12, 0.11, 0.29))
-cover.insert_text((M, 370), 'NOVA MEDIA LIBRARY', fontname='bold', fontsize=22,
+cover.insert_text((M, 370), 'MULTIMEDIA', fontname='bold', fontsize=22,
                   color=(0.31, 0.27, 0.9))
 cover.draw_line((M, 395), (W - M, 395), color=(0.5, 0.45, 0.9), width=2)
 cover.insert_text((M, 435), 'Sistem Manajemen Karya Multimedia Berbasis Web CRUD',

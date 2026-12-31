@@ -1,5 +1,5 @@
 ﻿{
-  "name": "nova-media-library",
+  "name": "multimedia",
   "version": "1.0.0",
   "description": "Aplikasi web CRUD untuk menyimpan dan mengelola koleksi multimedia (gambar, audio, video, animasi).",
   "main": "server.js",
