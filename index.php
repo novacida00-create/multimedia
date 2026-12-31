@@ -61,9 +61,9 @@ $success = isset($_GET['success']) ? $_GET['success'] : '';
       <div class="bg-gradient-to-r from-brand-600 to-indigo-500 rounded-2xl p-8 text-white shadow-lg mb-8">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p class="text-indigo-100 text-xs font-semibold uppercase tracking-wider mb-2">Sistem Manajemen Multimedia (XAMPP / MySQL)</p>
+            <p class="text-indigo-100 text-xs font-semibold uppercase tracking-wider mb-2">Sistem Manajemen Multimedia</p>
             <h1 class="text-3xl font-bold tracking-tight">Kelola Seluruh Karya Multimedia Anda</h1>
-            <p class="text-indigo-100 mt-2 max-w-2xl text-sm">Simpan, tampilkan, ubah, dan hapus koleksi gambar, audio, video, serta animasi dalam satu aplikasi web berbasis CRUD.</p>
+            <p class="text-indigo-100 mt-2 text-sm whitespace-nowrap">Simpan, tampilkan, ubah, dan hapus koleksi gambar, audio, video, serta animasi dalam satu aplikasi web berbasis CRUD.</p>
           </div>
           <a href="tambah.php" class="inline-flex items-center justify-center bg-white text-brand-700 hover:bg-indigo-50 font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition shrink-0">+ Unggah Karya Baru</a>
         </div>
