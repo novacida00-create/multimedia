@@ -1,297 +1,330 @@
 # MANUAL BOOK
 ## MULTIMEDIA — SISTEM MANAJEMEN KARYA MULTIMEDIA
 
-**Praktikum Sistem Multimedia**  
-Universitas Gunadarma
+**PRAKTIKUM SISTEM MULTIMEDIA**  
+Universitas Gunadarma  
+2026
 
 | Keterangan | Isi |
 | --- | --- |
 | Nama | Novacida Haqs |
 | NPM | 51423115 |
 | Kelas | 4IA02 |
+| Fakultas | Teknologi Industri |
+| Jurusan | Informatika |
 | Mata Praktikum | Sistem Multimedia |
 | Tugas | Tugas Akhir — Aplikasi Web CRUD Multimedia |
-| Tahun | 2026 |
 
 ---
 
-## BAB 1 — PENDAHULUAN
+## BAB 1
+## PENDAHULUAN
 
 ### 1.1 Latar Belakang
 
-Perkembangan teknologi informasi dan komunikasi mendorong kebutuhan akan pengelolaan konten digital yang terstruktur, terutama konten multimedia yang terdiri atas teks, gambar, audio, video, dan animasi. Pada praktikum Sistem Multimedia, mahasiswa diharapkan mampu memahami elemen-elemen multimedia sekaligus mengimplementasikannya ke dalam sebuah aplikasi web dinamis.
+Perkembangan teknologi informasi dan komunikasi yang berlangsung sangat pesat saat ini, khususnya dalam bidang aplikasi berbasis web, telah membawa perubahan signifikan dalam pengelolaan data serta informasi secara digital. Salah satu bentuk implementasi nyata dari kemajuan teknologi ini adalah digitalisasi sistem pengelolaan data melalui aplikasi web yang mampu menyimpan, menampilkan, memperbarui, dan menghapus data secara terstruktur.
 
-Tugas akhir ini meminta pembuatan sebuah website yang dapat menyimpan berbagai jenis karya multimedia (animasi, video, audio, dan gambar) dengan operasi **CRUD (Create, Read, Update, Delete)**, dilengkapi manual book, serta dikumpulkan melalui tautan folder Google Drive (di iflab saat hari ujian dan di drive perwakilan kelompok).
+Dalam rangka memenuhi capaian pembelajaran pada praktikum Sistem Multimedia, dikembangkanlah sebuah aplikasi manajemen karya multimedia berbasis web yang diberi nama **"Multimedia"**. Aplikasi ini dibangun menggunakan bahasa pemrograman **PHP** dengan database **MySQL/MariaDB** yang dijalankan melalui **XAMPP** sebagai local development environment. Untuk tampilan antarmuka, aplikasi menggunakan **Tailwind CSS** (CDN) agar menghasilkan desain yang bersih, modern, dan responsif.
 
-Untuk memenuhi kebutuhan tersebut, dibangunlah aplikasi **Multimedia**, sebuah sistem web manajemen karya multimedia berbasis **PHP + MySQL** yang dijalankan menggunakan **XAMPP**. Aplikasi ini menyimpan data media ke database MySQL (`db_multimedia`) dan menyimpan file fisik ke folder `uploads/`, sehingga memenuhi kebutuhan CRUD sekaligus pengelolaan file multimedia.
+Aplikasi Multimedia ini tidak hanya menampilkan antarmuka statis, tetapi telah mengimplementasikan secara penuh fitur dasar pengolahan data dinamis, yaitu **Create, Read, Update, Delete (CRUD)**. Sistem ini juga dilengkapi dengan penanganan file (file handling) untuk menyimpan karya multimedia berupa **gambar, audio, video, dan animasi**. File yang diunggah disimpan pada folder `uploads/`, sedangkan metadata file (judul, deskripsi, tipe, nama file, ukuran, waktu) disimpan pada database MySQL.
+
+Penyusunan manual book ini bertujuan agar pengguna dapat memahami tata cara instalasi, pengoperasian, serta struktur aplikasi dengan baik, sekaligus menjadi panduan resmi dalam memaksimalkan fitur yang tersedia.
 
 ### 1.2 Tujuan
 
-1. Membangun aplikasi web yang mampu menyimpan, menampilkan, mengubah, dan menghapus data karya multimedia.
-2. Mendukung penyimpanan file fisik untuk empat kategori: **Gambar**, **Audio**, **Video**, dan **Animasi**.
-3. Menyediakan antarmuka yang bersih, responsif, dan mudah digunakan.
-4. Menyusun manual book sebagai panduan instalasi, penggunaan, dan pengumpulan tugas.
-5. Menyediakan struktur proyek yang siap dijalankan di XAMPP dan diunggah ke GitHub.
-
-### 1.3 Ruang Lingkup
-
-- Aplikasi berjalan pada server lokal XAMPP (`http://localhost/multimedia/`).
-- Database menggunakan **MySQL/MariaDB** bawaan XAMPP dengan nama `db_multimedia`.
-- File media disimpan pada direktori `uploads/`; contoh bawaan tersimpan di `public/samples/`.
-- Fitur utama: CRUD, filter kategori, pencarian, preview media, unduh file, dan penghapusan file fisik saat data dihapus atau file diganti.
+1. Merancang dan membangun sistem manajemen multimedia yang mampu menambah, menampilkan, memperbarui, dan menghapus data karya multimedia secara terstruktur.
+2. Menerapkan operasi CRUD pada aplikasi web berbasis PHP dan MySQL.
+3. Mengelola penyimpanan file multimedia (gambar, audio, video, animasi) beserta data-datanya.
+4. Menyediakan manual book sebagai panduan penggunaan aplikasi bagi pengguna.
 
 ---
 
-## BAB 2 — LANDASAN TEORI
+## BAB 2
+## LANDASAN TEORI
 
 ### 2.1 Sistem Multimedia
 
-Sistem multimedia adalah gabungan elemen teks, gambar, audio, video, dan animasi yang diintegrasikan untuk menyampaikan informasi secara interaktif. Pada aplikasi ini, elemen-elemen tersebut dikelola sebagai satu entitas data (`media`) yang memiliki kategori, deskripsi, dan file fisik.
+Sistem multimedia merupakan gabungan dari berbagai elemen seperti teks, gambar, audio, video, dan animasi yang digunakan untuk menyampaikan informasi secara interaktif dan menarik. Perkembangan sistem multimedia tidak terlepas dari kemajuan teknologi komputer dan komunikasi.
 
-Kategori yang didukung aplikasi Multimedia:
+Pada aplikasi ini, elemen multimedia dikelola sebagai satu entitas data yang memiliki kategori, deskripsi, dan file fisik. Kategori yang didukung:
 
 | Kategori | Format yang Didukung | Cara Tampil |
 | --- | --- | --- |
-| Gambar (`image`) | JPG, JPEG, PNG, GIF, WEBP, SVG | `<img>` |
-| Audio (`audio`) | MP3, WAV, OGG, M4A, WEBM | `<audio controls>` |
-| Video (`video`) | MP4, WEBM, OGG, MOV | `<video controls>` |
-| Animasi (`animation`) | GIF, WEBP, SVG animasi, MP4, WEBM | `<img>` / `<video>` |
+| Gambar (image) | JPG, JPEG, PNG, GIF, WEBP, SVG | Tag `<img>` |
+| Audio (audio) | MP3, WAV, OGG, M4A, WEBM | Tag `<audio controls>` |
+| Video (video) | MP4, WEBM, OGG, MOV | Tag `<video controls>` |
+| Animasi (animation) | GIF, WEBP, SVG animasi, MP4, WEBM | Tag `<img>` / `<video>` |
 
-### 2.2 Website dan CRUD
+### 2.2 Website
 
-Website dinamis adalah aplikasi web yang kontennya dihasilkan dari database. Operasi dasar pengelolaan data disebut **CRUD**:
+Website merupakan kumpulan halaman web yang saling terhubung dan dapat diakses melalui jaringan/intranet menggunakan browser. Website dapat bersifat statis maupun dinamis. Website dinamis memanfaatkan bahasa pemrograman server-side dan database sehingga konten dapat berubah sesuai data yang tersimpan.
 
-| Operasi | File / Aksi | Keterangan |
-| --- | --- | --- |
-| **Create** | `tambah.php` (GET/POST) | Form unggah + simpan data ke MySQL dan file ke `uploads/` |
-| **Read** | `index.php`, `detail.php` | Daftar galeri, filter, pencarian, dan detail |
-| **Update** | `edit.php` (GET/POST) | Ubah metadata dan/atau ganti file |
-| **Delete** | `hapus.php?id=...` | Hapus record database dan file fisik terkait |
+Pada tugas akhir ini, website digunakan sebagai platform aplikasi manajemen multimedia berbasis web yang mengimplementasikan fitur CRUD (Create, Read, Update, Delete).
 
 ### 2.3 PHP
 
-**PHP (Hypertext Preprocessor)** adalah bahasa pemrograman server-side yang mengeksekusi kode di server dan mengirimkan hasilnya ke browser. PHP cocok untuk aplikasi web dinamis dan terintegrasi baik dengan MySQL.
+PHP (Hypertext Preprocessor) merupakan bahasa pemrograman server-side yang digunakan untuk mengembangkan aplikasi web dinamis. Kode PHP dieksekusi di sisi server, kemudian hasilnya dikirimkan ke browser dalam bentuk HTML. PHP memiliki dukungan yang baik terhadap MySQL dan mudah dijalankan menggunakan XAMPP.
 
-### 2.4 MySQL/MariaDB (XAMPP)
+### 2.4 MySQL
 
-**MySQL/MariaDB** adalah sistem manajemen database relasional (RDBMS) yang menyimpan data dalam tabel. Pada XAMPP, MySQL/MariaDB dapat dikelola melalui **phpMyAdmin**. Aplikasi ini menggunakan database `db_multimedia` dengan tabel `media`.
+MySQL/MariaDB adalah sistem manajemen database relasional (RDBMS) yang bersifat open-source dan banyak digunakan pada aplikasi web. MySQL menggunakan bahasa SQL (Structured Query Language) untuk melakukan manipulasi data seperti menambah, menampilkan, mengubah, dan menghapus data.
 
 ### 2.5 XAMPP
 
-**XAMPP** adalah paket lingkungan pengembangan lokal yang berisi Apache, MySQL/MariaDB, PHP, dan phpMyAdmin. Dengan XAMPP, aplikasi PHP + MySQL dapat dijalankan secara lokal tanpa hosting internet.
+XAMPP merupakan paket lingkungan pengembangan lokal (local development environment) yang berisi Apache (web server), MySQL/MariaDB (database server), PHP, dan phpMyAdmin. Dengan XAMPP, aplikasi web berbasis PHP dan MySQL dapat dijalankan dan diuji secara lokal di komputer.
 
-### 2.6 Tailwind CSS
+### 2.6 Visual Studio Code
 
-**Tailwind CSS** digunakan melalui CDN untuk menghasilkan tampilan modern dan responsif tanpa proses build.
+Visual Studio Code (VS Code) adalah source code editor yang dikembangkan oleh Microsoft. VS Code mendukung penulisan kode PHP, HTML, CSS, dan JavaScript dengan fitur syntax highlighting, auto-completion, serta terminal terintegrasi yang memudahkan proses pengembangan.
 
-### 2.7 GitHub
+### 2.7 Tailwind CSS
 
-GitHub digunakan sebagai sistem kontrol versi dan tempat menyimpan source code proyek. Proyek ini dilengkapi `.gitignore` agar file unggahan pengguna tidak ikut terunggah ke repository.
+Tailwind CSS adalah framework CSS utility-first yang digunakan untuk membangun antarmuka dengan cepat melalui class-class siap pakai. Pada proyek ini Tailwind CSS digunakan melalui CDN sehingga tidak memerlukan proses build.
 
 ---
 
-## BAB 3 — ANALISA, PERANCANGAN, DAN IMPLEMENTASI
+## BAB 3
+## ANALISA, PERANCANGAN, DAN IMPLEMENTASI
 
-### 3.1 Struktur Direktori Proyek
+### 3.1 Perancangan Database
 
-```text
-multimedia/
-├── index.php                 # Galeri (Read) + filter + pencarian
-├── tambah.php                # Tambah media (Create)
-├── edit.php                  # Edit media (Update)
-├── detail.php                # Detail media (Read)
-├── hapus.php                 # Hapus media (Delete)
-├── koneksi.php               # Koneksi PDO ke MySQL
-├── database.sql              # SQL: buat DB + tabel + data contoh
-├── .gitignore
-├── README.md
-├── assets/
-│   └── style.css
-├── public/
-│   └── samples/              # 5 karya contoh (gambar, audio, video, animasi)
-├── uploads/                  # File hasil unggahan pengguna (.gitkeep)
-└── docs/
-    ├── MANUAL_BOOK.md
-    ├── Multimedia_ManualBook_NovacidaHaqs_51423115.pdf
-    └── screenshots/
+Aplikasi ini menggunakan database MySQL bernama `db_multimedia` dengan satu tabel utama `media`. Struktur tabel dirancang untuk menyimpan metadata karya multimedia sekaligus nama file yang tersimpan di server.
+
+Script SQL (`database.sql`):
+
+```sql
+CREATE DATABASE IF NOT EXISTS `db_multimedia`
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+USE `db_multimedia`;
+
+CREATE TABLE IF NOT EXISTS `media` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `judul` varchar(255) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `tipe` enum('image','audio','video','animation') NOT NULL,
+  `nama_file` varchar(255) NOT NULL,
+  `nama_asli` varchar(255) DEFAULT NULL,
+  `mime_type` varchar(100) DEFAULT NULL,
+  `ukuran` int(11) DEFAULT 0,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-### 3.2 Perancangan Database
-
-Database: `db_multimedia`  
-Tabel: `media`
+Penjelasan kolom:
 
 | Kolom | Tipe | Keterangan |
 | --- | --- | --- |
-| `id` | INT(11) AUTO_INCREMENT PRIMARY KEY | Identitas unik |
-| `judul` | VARCHAR(255) NOT NULL | Judul karya |
-| `deskripsi` | TEXT | Deskripsi singkat |
-| `tipe` | ENUM('image','audio','video','animation') | Kategori multimedia |
-| `nama_file` | VARCHAR(255) NOT NULL | Nama file di server |
-| `nama_asli` | VARCHAR(255) | Nama file asal saat diunggah |
-| `mime_type` | VARCHAR(100) | Jenis MIME file |
-| `ukuran` | INT(11) | Ukuran dalam byte |
-| `created_at` | DATETIME | Waktu dibuat |
-| `updated_at` | DATETIME | Waktu terakhir diubah |
+| `id` | INT AUTO_INCREMENT | Primary key / identitas data |
+| `judul` | VARCHAR(255) | Judul karya multimedia |
+| `deskripsi` | TEXT | Deskripsi karya |
+| `tipe` | ENUM | Kategori: image, audio, video, animation |
+| `nama_file` | VARCHAR(255) | Nama file yang disimpan di server |
+| `nama_asli` | VARCHAR(255) | Nama file asli saat diunggah |
+| `mime_type` | VARCHAR(100) | Tipe MIME file |
+| `ukuran` | INT | Ukuran file (byte) |
+| `created_at` | DATETIME | Waktu data dibuat |
+| `updated_at` | DATETIME | Waktu data diperbarui |
 
-Tabel dibuat melalui `database.sql`. Script juga mengisi **5 data contoh** agar galeri langsung dapat diuji.
+### 3.2 Koneksi Database (`koneksi.php`)
 
-### 3.3 Implementasi CRUD (PHP + MySQL)
+Koneksi ke database menggunakan PDO agar aman dan mudah digunakan. Konfigurasi default disesuaikan dengan XAMPP.
 
-- **Create (`tambah.php`)**: Form mengirim data dengan `multipart/form-data`. PHP memvalidasi judul, kategori, ekstensi, dan ukuran (maks. 50 MB), menyimpan file ke `uploads/` dengan nama acak, lalu menjalankan `INSERT` ke tabel `media`.
-- **Read (`index.php`)**: Menjalankan `SELECT` dengan filter opsional `tipe` dan pencarian `q` (`LIKE` pada judul/deskripsi). Statistik dihitung dengan `COUNT(*) GROUP BY tipe`.
-- **Read Detail (`detail.php`)**: Menjalankan `SELECT ... WHERE id = ?` dan menampilkan preview sesuai kategori (img/audio/video), metadata, serta tombol Edit/Hapus/Unduh.
-- **Update (`edit.php`)**: Mengambil data lama, memproses perubahan. Jika ada file baru, file lama di folder `uploads/` dihapus (`unlink`) lalu file baru disimpan; setelah itu `UPDATE` dijalankan.
-- **Delete (`hapus.php`)**: Mengambil data berdasarkan `id`, menghapus file fisik di `uploads/` (kecuali file `samples/`), lalu menjalankan `DELETE` dari database.
+```php
+<?php
+$host = 'localhost';
+$user = 'root';
+$pass = '';
+$db   = 'db_multimedia';
 
-### 3.4 Validasi dan Keamanan
+try {
+    $pdo = new PDO(
+        "mysql:host={$host};dbname={$db};charset=utf8mb4",
+        $user, $pass,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]
+    );
+} catch (PDOException $e) {
+    die('Koneksi database gagal: ' . htmlspecialchars($e->getMessage()));
+}
+```
 
-- Judul wajib diisi; kategori dibatasi pada 4 nilai enum.
-- Validasi ekstensi file disesuaikan kategori.
-- Batas ukuran file: **50 MB**.
-- Nama file diacak (`tanggal + random + ekstensi`) untuk mencegah bentrok/penimpaan.
-- Output HTML di-escape dengan fungsi `e()` (`htmlspecialchars`) untuk mencegah XSS.
-- Query database menggunakan **PDO prepared statement**.
+### 3.3 Implementasi CRUD
 
-### 3.5 Tampilan Antarmuka
-
-![Tampilan Galeri Utama](screenshots/01-galeri.png)
-*Gambar 3.1 — Halaman galeri menampilkan statistik, filter kategori, pencarian, dan kartu karya multimedia.*
-
-![Form Tambah Media](screenshots/02-form-tambah.png)
-*Gambar 3.2 — Form penambahan karya dengan pilihan kategori dan area unggah file.*
-
-![Halaman Detail Media](screenshots/03-detail.png)
-*Gambar 3.3 — Halaman detail dengan pemutar media, metadata, dan aksi Edit/Hapus/Unduh.*
-
----
-
-## BAB 4 — PANDUAN INSTALASI DAN PENGGUNAAN (XAMPP)
-
-### 4.1 Persyaratan Sistem
-
-- **XAMPP** (Apache + MySQL/MariaDB + PHP). Direkomendasikan XAMPP dengan PHP 8.x.
-- Browser modern (Chrome, Edge, Firefox).
-
-### 4.2 Instalasi
-
-1. Nyalakan **Apache** dan **MySQL** dari XAMPP Control Panel.
-2. Salin folder proyek `multimedia` ke:
-
-   ```text
-   C:\xampp\htdocs\multimedia
-   ```
-
-3. Buka phpMyAdmin di browser:
-
-   ```text
-   http://localhost/phpmyadmin
-   ```
-
-4. Import database:
-   - Klik tab **Import** (atau buat database lalu import).
-   - Pilih file `database.sql` dari folder proyek.
-   - Klik **Go/Kirim**. Database `db_multimedia` dan tabel `media` akan dibuat otomatis beserta 5 data contoh.
-
-5. Buka aplikasi:
-
-   ```text
-   http://localhost/multimedia/
-   ```
-
-> Catatan: Konfigurasi koneksi ada di `koneksi.php` (default XAMPP: host `localhost`, user `root`, password kosong, database `db_multimedia`).
-
-### 4.3 Menambah Karya (Create)
-
-1. Klik tombol **+ Tambah Media**.
-2. Isi **Judul Karya** (wajib).
-3. Pilih **Kategori Multimedia**: Gambar / Audio / Video / Animasi.
-4. Isi **Deskripsi** (opsional).
-5. Pilih file sesuai kategori (maks. 50 MB).
-6. Klik **Simpan Media**. Data tersimpan ke MySQL dan file tersimpan ke folder `uploads/`.
-
-### 4.4 Melihat dan Mencari Karya (Read)
-
-- Halaman utama menampilkan seluruh karya dalam kartu galeri.
-- Klik tab kategori atau kartu statistik untuk memfilter.
-- Gunakan kolom **Cari** untuk mencari judul/deskripsi.
-- Klik **Detail** untuk melihat preview penuh, metadata, dan tombol unduh.
-
-### 4.5 Mengubah Karya (Update)
-
-1. Klik **Edit** pada kartu atau halaman detail.
-2. Ubah judul/kategori/deskripsi.
-3. (Opsional) Pilih file baru untuk mengganti file lama.
-4. Klik **Simpan Perubahan**. File lama di `uploads/` akan dihapus otomatis jika diganti.
-
-### 4.6 Menghapus Karya (Delete)
-
-1. Klik **Hapus**.
-2. Konfirmasi dialog.
-3. Record di MySQL dan file fisik di `uploads/` akan dihapus permanen.
-
-### 4.7 Daftar Halaman
+Struktur file utama:
 
 | File | Fungsi |
 | --- | --- |
-| `index.php` | Galeri, filter `?tipe=`, pencarian `?q=`, statistik |
-| `tambah.php` | Form + proses tambah media |
-| `detail.php?id=` | Detail/preview media |
-| `edit.php?id=` | Form + proses edit media |
-| `hapus.php?id=` | Hapus media + file |
-| `koneksi.php` | Koneksi database MySQL (PDO) |
-| `database.sql` | Script SQL database & tabel |
+| `index.php` | Menampilkan daftar media (Read) + filter + pencarian |
+| `tambah.php` | Form dan proses tambah media (Create) |
+| `detail.php` | Menampilkan detail/preview media (Read) |
+| `edit.php` | Form dan proses ubah media (Update) |
+| `hapus.php` | Proses hapus media (Delete) |
+| `koneksi.php` | Koneksi database |
+| `database.sql` | Script pembuatan database/tabel |
+
+#### 3.3.1 Create — `tambah.php`
+
+Proses tambah data menerima input form dan file (`multipart/form-data`), melakukan validasi, menyimpan file ke folder `uploads/`, lalu menyimpan metadata ke database.
+
+```php
+$namaFile = date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $namaFile);
+
+$stmt = $pdo->prepare("INSERT INTO media
+  (judul, deskripsi, tipe, nama_file, nama_asli, mime_type, ukuran, created_at, updated_at)
+  VALUES (:judul,:deskripsi,:tipe,:nama_file,:nama_asli,:mime_type,:ukuran,NOW(),NOW())");
+$stmt->execute([
+  ':judul' => $judul,
+  ':deskripsi' => $deskripsi,
+  ':tipe' => $tipe,
+  ':nama_file' => $namaFile,
+  ':nama_asli' => $file['name'],
+  ':mime_type' => mime_content_type($dest),
+  ':ukuran' => (int)$file['size'],
+]);
+```
+
+#### 3.3.2 Read — `index.php` dan `detail.php`
+
+Halaman `index.php` mengambil data dari tabel `media` dan mendukung filter tipe serta pencarian judul/deskripsi.
+
+```php
+$sql = "SELECT * FROM media";
+if ($tipe !== '') { $where[] = "tipe = :tipe"; $params[':tipe'] = $tipe; }
+if ($q !== '') { $where[] = "(judul LIKE :q1 OR deskripsi LIKE :q2)"; }
+$sql .= " ORDER BY created_at DESC, id DESC";
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$items = $stmt->fetchAll();
+```
+
+Halaman `detail.php` mengambil satu data berdasarkan `id` dan menampilkan preview sesuai tipe (gambar/animasi/audio/video).
+
+#### 3.3.3 Update — `edit.php`
+
+Proses update mengubah data. Jika pengguna mengunggah file baru, file lama (non-sample) dihapus dari folder `uploads/` lalu diganti file baru.
+
+```php
+if ($replaceFile) {
+    $newName = date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+    move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $newName);
+    if (!isSample($item['nama_file'])) {
+        @unlink(__DIR__ . '/uploads/' . $item['nama_file']);
+    }
+    $namaFile = $newName;
+}
+
+$stmt = $pdo->prepare("UPDATE media SET judul=:judul, deskripsi=:deskripsi, tipe=:tipe,
+  nama_file=:nama_file, nama_asli=:nama_asli, mime_type=:mime_type, ukuran=:ukuran,
+  updated_at=NOW() WHERE id=:id");
+$stmt->execute([... , ':id' => $id]);
+```
+
+#### 3.3.4 Delete — `hapus.php`
+
+Proses delete menghapus file fisik (jika bukan sample) kemudian menghapus record dari database.
+
+```php
+$item = $pdo->prepare("SELECT * FROM media WHERE id = :id");
+$item->execute([':id' => $id]);
+$item = $item->fetch();
+
+if ($item && !isSample($item['nama_file'])) {
+    @unlink(__DIR__ . '/uploads/' . $item['nama_file']);
+}
+
+$del = $pdo->prepare("DELETE FROM media WHERE id = :id");
+$del->execute([':id' => $id]);
+header('Location: index.php?success=deleted');
+```
+
+### 3.4 Tampilan Antarmuka
+
+Antarmuka dibangun dengan HTML + Tailwind CSS CDN. Halaman utama menampilkan kartu galeri multimedia, filter kategori, pencarian, dan tombol aksi (Detail/Edit/Hapus). Halaman form digunakan untuk tambah/edit data, sedangkan halaman detail menampilkan preview media.
+
+![Tampilan Halaman Galeri](screenshots/01-galeri.png)
+*Gambar 3.1 — Tampilan halaman galeri multimedia (Read).*
+
+![Tampilan Form Tambah Media](screenshots/02-form-tambah.png)
+*Gambar 3.2 — Tampilan form tambah media (Create).*
+
+![Tampilan Detail Media](screenshots/03-detail.png)
+*Gambar 3.3 — Tampilan detail media (Read/preview) dengan aksi Edit dan Hapus.*
+
+### 3.5 Pengujian dan Menjalankan Program
+
+Langkah menjalankan aplikasi:
+
+1. Buka XAMPP Control Panel, lalu jalankan **Apache** dan **MySQL**.
+2. Salin folder proyek `multimedia` ke `C:\xampp\htdocs\`.
+3. Buka `http://localhost/phpmyadmin`.
+4. Import file `database.sql` untuk membuat database `db_multimedia` dan tabel `media`.
+5. Buka browser dan akses:
+
+```text
+http://localhost/multimedia/
+```
+
+Pengujian CRUD yang dilakukan:
+
+| Pengujian | Hasil |
+| --- | --- |
+| Tambah data + upload file | Berhasil, data masuk ke MySQL dan file tersimpan di `uploads/` |
+| Tampil daftar & detail | Berhasil, data tampil dan file dapat dipreview |
+| Edit data & ganti file | Berhasil, data terupdate dan file lama terhapus |
+| Hapus data | Berhasil, record DB dan file fisik terhapus |
 
 ---
 
-## BAB 5 — PANDUAN UNGGAH KE GITHUB & PENGUMPULAN TUGAS
+## BAB 4
+## PENUTUP
 
-### 5.1 Mengunggah Proyek ke GitHub
+### 4.1 Kesimpulan
 
-1. Buat repository baru di GitHub (mis. `multimedia`).
-2. Di folder proyek, jalankan:
+Berdasarkan tahapan perancangan, implementasi, dan pengujian, aplikasi **Multimedia** berhasil dibangun menggunakan PHP dan MySQL (XAMPP) dengan fitur CRUD yang berfungsi dengan baik. Aplikasi mampu menyimpan, menampilkan, mengubah, dan menghapus data karya multimedia (gambar, audio, video, animasi) beserta file fisiknya secara terstruktur. Dengan demikian, tujuan tugas akhir praktikum Sistem Multimedia untuk membuat web CRUD multimedia dapat tercapai.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Multimedia CRUD"
-   git branch -M main
-   git remote add origin https://github.com/<username>/multimedia.git
-   git push -u origin main
-   ```
+### 4.2 Saran
 
-3. Pastikan file unggahan pengguna di `uploads/` tidak ikut terunggah (sudah diatur `.gitignore`).
-
-### 5.2 Menyiapkan Folder Google Drive
-
-Isi folder Drive individu dengan:
-
-1. **Project web** `multimedia/` (source code; boleh zip).
-2. **Manual book** (`Multimedia_ManualBook_NovacidaHaqs_51423115.pdf`).
-3. (Opsional) Screenshot aplikasi.
-
-Bagikan tautan folder Drive dengan akses **"Anyone with the link"**.
-
-### 5.3 Tata Cara Pengumpulan (Dua Kali)
-
-Sesuai instruksi tugas akhir, tautan folder Drive dikumpulkan **dua kali**:
-
-1. **Di web iflab** — dikumpulkan pada hari ujian.
-2. **Di drive perwakilan kelompok** — folder Drive yang dibuat oleh perwakilan kelompok.
+1. Menambahkan fitur login/admin agar pengelolaan data lebih aman.
+2. Menambahkan pagination dan filter lanjutan untuk jumlah data yang besar.
+3. Menambahkan validasi MIME yang lebih ketat dan batas tipe file per kategori di sisi server.
+4. Menambahkan fitur ekspor laporan data multimedia ke PDF/Excel.
 
 ---
 
-## LAMPIRAN — DAFTAR FILE PENDUKUNG
+## LAMPIRAN
+
+### Struktur Folder
+
+```text
+multimedia/
+├── index.php
+├── tambah.php
+├── edit.php
+├── detail.php
+├── hapus.php
+├── koneksi.php
+├── database.sql
+├── assets/style.css
+├── uploads/
+├── public/samples/
+└── docs/
+```
+
+### Daftar File Penting
 
 | File | Keterangan |
 | --- | --- |
-| `database.sql` | Script database MySQL (db_multimedia + tabel media + seed) |
-| `public/samples/poster-sample.svg` | Contoh gambar poster digital |
-| `public/samples/landscape-sample.svg` | Contoh gambar lanskap |
-| `public/samples/bouncing-ball.svg` | Contoh animasi SVG |
-| `public/samples/sample-audio.wav` | Contoh audio nada demo |
-| `public/samples/sample-video.mp4` | Contoh video demo |
+| `database.sql` | Script database MySQL |
+| `koneksi.php` | Koneksi PDO MySQL |
+| `index.php` | Halaman utama/galeri |
+| `tambah.php` | Tambah data (Create) |
+| `edit.php` | Ubah data (Update) |
+| `hapus.php` | Hapus data (Delete) |
 | `docs/Multimedia_ManualBook_NovacidaHaqs_51423115.pdf` | Manual book PDF |
-| `docs/screenshots/01-galeri.png` | Screenshot halaman galeri |
-| `docs/screenshots/02-form-tambah.png` | Screenshot form tambah |
-| `docs/screenshots/03-detail.png` | Screenshot detail media |
